@@ -1,3 +1,8 @@
+# Order and inventory automation (n8n)
+
+An n8n workflow that turns a Tally order form submission into a logged order with a confirmation email, raises a low-stock alert when an ordered product is running out, and sends a pickup reminder for orders due today.
+
+The workflow file in this repository is `My workflow (2).json`. Import that file into n8n; it is the only workflow in the repo.
 
 ## What it does
 
