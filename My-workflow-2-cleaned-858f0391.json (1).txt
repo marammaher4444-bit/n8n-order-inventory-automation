@@ -1,0 +1,874 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formId": "yXYjYW"
+      },
+      "type": "n8n-nodes-tallyforms.tallyTrigger",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "d844fc5a-0317-4d23-8d1d-2fc6ed809804",
+      "name": "Tally Trigger",
+      "webhookId": "a02abf21-23f2-448c-8cbd-4e5c7683f425",
+      "credentials": {
+        "tallyApi": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Data of Supermarket",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer_Name": "={{ $json.question_j5MLx6.value }}",
+            "Email": "={{ $json.question_21kLrA.value }}",
+            "Product": "={{ $json.question_x4Q2ZJ.value }}",
+            "Quantity": "={{ $json.question_ZvVlJa.value }}",
+            "Pickup_Date": "={{ $json.question_NMVL0W.value }}",
+            "Phone": "={{ String($json.question_lKALpp.value).replace('+', '') }}",
+            "Order_ID": "={{ 'ORD-' + $now.toFormat('yyyyMMdd') + '-' + Math.floor(100 + Math.random() * 900) }}",
+            "Confirmation_Sent": "0",
+            "Reminder_Sent": "0"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Order_ID",
+              "displayName": "Order_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Customer_Name",
+              "displayName": "Customer_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pickup_Date",
+              "displayName": "Pickup_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Confirmation_Sent",
+              "displayName": "Confirmation_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_Sent",
+              "displayName": "Reminder_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        -80
+      ],
+      "id": "a4d9e0f1-6bc7-466f-9ace-ac7f042e5698",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5a902a94-0b20-4d20-9c34-9f1b38ea53eb",
+              "name": "question_j5MLx6.value",
+              "value": "={{ $json.question_j5MLx6.value }}",
+              "type": "string"
+            },
+            {
+              "id": "1380b0a7-eb15-4e3c-85e4-f857f7e1fcb9",
+              "name": "question_21kLrA.value",
+              "value": "={{ $json.question_21kLrA.value }}",
+              "type": "string"
+            },
+            {
+              "id": "1a8ad745-948b-4598-affc-5777bb10519b",
+              "name": "question_lKALpp.value",
+              "value": "={{ $json.question_lKALpp.value }}",
+              "type": "string"
+            },
+            {
+              "id": "43f277c3-d51d-4ea4-8fda-aa73b6afda3a",
+              "name": "question_ZvVlJa.value",
+              "value": "={{ $json.question_ZvVlJa.value }}",
+              "type": "number"
+            },
+            {
+              "id": "33c0bd88-b4e0-4f39-9b08-f6604dde053c",
+              "name": "question_NMVL0W.value",
+              "value": "={{ $json.question_NMVL0W.value }}",
+              "type": "string"
+            },
+            {
+              "id": "c7af4b18-e746-4f79-a44a-bb0cf62f7fa1",
+              "name": "question_x4Q2ZJ.value",
+              "value": "={{ $json.question_x4Q2ZJ.value }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        -80
+      ],
+      "id": "1dea6a1f-4740-4b0a-bb86-cb7036e6f1cf",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "={{ 'Order Confirmation - ' + $json.Order_ID + ' | Fresh Market' }}",
+        "message": "={{ `<div style=\"font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9fafb; padding: 24px; border-radius: 10px; color: #1f2937;\">\n  <div style=\"background-color: #16a34a; color: #ffffff; padding: 18px 24px; border-radius: 8px 8px 0 0;\">\n    <h2 style=\"margin: 0; font-size: 20px;\">Fresh Market</h2>\n    <p style=\"margin: 4px 0 0; font-size: 13px; opacity: 0.9;\">Order Confirmation</p>\n  </div>\n\n  <div style=\"background-color: #ffffff; padding: 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;\">\n    <p style=\"margin-top: 0; font-size: 15px;\">Dear <strong>${$json.Customer_Name}</strong>,</p>\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151;\">\n      Thank you for your order. We have received your request and started preparing your items.\n    </p>\n\n    <table style=\"width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;\">\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280; width: 38%;\"><strong>Order ID</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\"><strong>${$json.Order_ID}</strong></td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Product</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$json.Product}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Quantity</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$json.Quantity}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Pickup Date</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$json.Pickup_Date}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; color: #6b7280;\"><strong>Phone</strong></td>\n        <td style=\"padding: 10px 12px; color: #111827;\">${$json.Phone}</td>\n      </tr>\n    </table>\n\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151; margin-bottom: 0;\">\n      If you need any assistance regarding your order, please reply to this email with your Order ID.\n    </p>\n\n    <p style=\"margin-top: 20px; margin-bottom: 0; font-size: 14px; color: #111827;\">\n      Best regards,<br />\n      <strong>Fresh Market Team</strong>\n    </p>\n  </div>\n</div>` }}",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        16
+      ],
+      "id": "c5e5ba53-be18-43bc-8e42-20ff84cf6775",
+      "name": "Send a message",
+      "webhookId": "dda2d231-b611-468b-9528-54ae92b5d66d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Data of Supermarket",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Order_ID": "={{ $('Append row in sheet').item.json.Order_ID }}",
+            "Confirmation_Sent": "={{ $('Send a message').item.json.id ? '1' : '0' }}"
+          },
+          "matchingColumns": [
+            "Order_ID"
+          ],
+          "schema": [
+            {
+              "id": "Order_ID",
+              "displayName": "Order_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer_Name",
+              "displayName": "Customer_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup_Date",
+              "displayName": "Pickup_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmation_Sent",
+              "displayName": "Confirmation_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder_Sent",
+              "displayName": "Reminder_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        16
+      ],
+      "id": "4c351f95-8564-40de-9c43-b32d31a28f67",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -16,
+        240
+      ],
+      "id": "8c36bbf7-75e7-487a-b4c0-48caf3f243d5",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Data of Supermarket",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        240
+      ],
+      "id": "07369004-07ac-4b6b-89d2-c838b2861fed",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7902d604-02f5-4c1e-aca9-5e4c8145c707",
+              "leftValue": "={{ $json.Pickup_Date }}",
+              "rightValue": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        432,
+        240
+      ],
+      "id": "50b56e36-5be4-41d3-94c5-9ac6c9e75bf1",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get row(s) in sheet').item.json.Email }}",
+        "subject": "={{ 'Your Order Is Ready for Pickup Today - ' + $json.Order_ID + ' | Fresh Market' }}",
+        "message": "={{ `<div style=\"font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9fafb; padding: 24px; border-radius: 10px; color: #1f2937;\">\n  <div style=\"background-color: #0f766e; color: #ffffff; padding: 18px 24px; border-radius: 8px 8px 0 0;\">\n    <h2 style=\"margin: 0; font-size: 20px;\">Fresh Market</h2>\n    <p style=\"margin: 4px 0 0; font-size: 13px; opacity: 0.92;\">Pickup Reminder &bull; Your Order Is Ready</p>\n  </div>\n\n  <div style=\"background-color: #ffffff; padding: 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;\">\n    <p style=\"margin-top: 0; font-size: 15px;\">Hello <strong>${$json.Customer_Name}</strong>,</p>\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151;\">\n      Good news! Your order is packed, fresh, and <strong>ready for pickup today</strong>. Please find your order summary below:\n    </p>\n\n    <table style=\"width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;\">\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280; width: 38%;\"><strong>Order ID</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\"><strong>${$json.Order_ID}</strong></td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Product</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$json.Product}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Quantity</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$json.Quantity}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; color: #6b7280;\"><strong>Pickup Date</strong></td>\n        <td style=\"padding: 10px 12px; color: #111827;\">${$json.Pickup_Date}</td>\n      </tr>\n    </table>\n\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151; margin-bottom: 0;\">\n      Please share your <strong>Order ID</strong> upon pickup so we can hand over your items smoothly. We look forward to seeing you!\n    </p>\n\n    <p style=\"margin-top: 20px; margin-bottom: 0; font-size: 14px; color: #111827;\">\n      Warm regards,<br />\n      <strong>Fresh Market Team</strong>\n    </p>\n  </div>\n</div>` }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        656,
+        240
+      ],
+      "id": "ea36aec2-26fc-474b-aa39-d618723cbb96",
+      "name": "Send a message1",
+      "webhookId": "9193bf35-2863-4f25-9b8f-60a3b228b9dd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Data of Supermarket",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Order_ID": "={{ $('Get row(s) in sheet').item.json.Order_ID }}",
+            "Reminder_Sent": "={{ $('Send a message1').item.json.id ? '1' : '0' }}"
+          },
+          "matchingColumns": [
+            "Order_ID"
+          ],
+          "schema": [
+            {
+              "id": "Order_ID",
+              "displayName": "Order_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer_Name",
+              "displayName": "Customer_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Quantity",
+              "displayName": "Quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Pickup_Date",
+              "displayName": "Pickup_Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Confirmation_Sent",
+              "displayName": "Confirmation_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder_Sent",
+              "displayName": "Reminder_Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        240
+      ],
+      "id": "b257afb0-f04d-469f-a3d7-c22dc6030201",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7d9fc968-8e98-443a-b640-4cd7ab98b84e",
+              "leftValue": "={{ Number($json.Stock_Quantity) }}",
+              "rightValue": "={{ 5 }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        -176
+      ],
+      "id": "059b1185-a312-4960-a4e7-faa18c53ee90",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "ALERT-EMAIL-HERE",
+        "subject": "={{ 'Low Stock Alert: ' + ($json.Product || $node[\"Edit Fields\"].json.Product) + ' (Stock: ' + ($json.Stock_Quantity ?? $node[\"Edit Fields\"].json.Quantity) + ') | Fresh Market' }}",
+        "message": "={{ `<div style=\"font-family: Arial, Helvetica, sans-serif; max-width: 600px; margin: 0 auto; background-color: #f9fafb; padding: 24px; border-radius: 10px; color: #1f2937;\">\n  <div style=\"background-color: #b45309; color: #ffffff; padding: 18px 24px; border-radius: 8px 8px 0 0;\">\n    <h2 style=\"margin: 0; font-size: 20px;\">Fresh Market &bull; Inventory Alert</h2>\n    <p style=\"margin: 4px 0 0; font-size: 13px; opacity: 0.92;\">Quantity Below Threshold (&lt; 5)</p>\n  </div>\n\n  <div style=\"background-color: #ffffff; padding: 24px; border: 1px solid #e5e7eb; border-top: none; border-radius: 0 0 8px 8px;\">\n    <p style=\"margin-top: 0; font-size: 15px;\">Hello Store Management,</p>\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151;\">\n      An incoming order triggered a <strong>low quantity alert</strong> (less than 5 units). Please review the details below and restock if needed:\n    </p>\n\n    <table style=\"width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;\">\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280; width: 38%;\"><strong>Product</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\"><strong>${$json.Product || $('Append row in sheet').item.json.Product}</strong></td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Quantity</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #b45309;\"><strong>${$json.Stock_Quantity ?? $('Append row in sheet').item.json.Quantity}</strong></td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Order ID</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$('Append row in sheet').item.json.Order_ID}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #6b7280;\"><strong>Pickup Date</strong></td>\n        <td style=\"padding: 10px 12px; border-bottom: 1px solid #e5e7eb; color: #111827;\">${$('Append row in sheet').item.json.Pickup_Date}</td>\n      </tr>\n      <tr>\n        <td style=\"padding: 10px 12px; color: #6b7280;\"><strong>Customer</strong></td>\n        <td style=\"padding: 10px 12px; color: #111827;\">${$('Append row in sheet').item.json.Customer_Name} (${$('Append row in sheet').item.json.Phone})</td>\n      </tr>\n    </table>\n\n    <p style=\"font-size: 14px; line-height: 1.6; color: #374151; margin-bottom: 0;\">\n      This automated alert was sent by the Fresh Market order management workflow.\n    </p>\n  </div>\n</div>` }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1104,
+        -176
+      ],
+      "id": "114fa7cc-3a8d-496e-8a06-d6737c06eeba",
+      "name": "Send a message2",
+      "webhookId": "50c648ed-151a-4e14-a8e3-3c84b1a469cb",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET-ID-REMOVED",
+          "mode": "list",
+          "cachedResultName": "Data of Supermarket",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1358106454,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/SPREADSHEET-ID-REMOVED/edit#gid=1358106454"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Product",
+              "lookupValue": "={{ $json.Product }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        656,
+        -176
+      ],
+      "id": "84eaabcb-6e6c-4eb5-804b-32eade314ab6",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CRED-ID-REMOVED",
+          "name": "CRED-NAME-REMOVED"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Tally Trigger": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cebf6624-256a-4a76-9512-f8b21c5ca045",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fbb94dba9f81fd59dd10cff7c59314c778d185d0a86d3d77013100c42e09f6f0"
+  },
+  "nodeGroups": [],
+  "id": "oodtbhpnxtciP5tE",
+  "tags": []
+}
